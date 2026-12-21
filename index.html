@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sawyer Mote | Cybersecurity Portfolio</title>
+  <title>Sawyer Mote | Security Operations &amp; Incident Response</title>
+  <meta name="description" content="Sawyer Mote: IT support and security operations at Justice IT Consulting &amp; Cybersecurity. Incident response, detection engineering (KQL), Microsoft 365 and Entra ID security, with published detections and investigations." />
+  <link rel="canonical" href="https://sawyermote.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sawyermote.com/" />
+  <meta property="og:title" content="Sawyer Mote | Security Operations &amp; Incident Response" />
+  <meta property="og:description" content="Incident response, detection engineering, and Microsoft 365 security. Resume, certifications, detections, and lab writeups." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#050816" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050816'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%2339ffb6'%3ESM%3C/text%3E%3C/svg%3E" />
 
   <style>
     html { scroll-behavior: smooth; }
@@ -351,13 +360,70 @@
       font-size: 0.85rem;
     }
 
+    .card-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+
+    .cert-date {
+      color: #7d8b99;
+      font-size: 0.85rem;
+    }
+
+    .section-intro {
+      color: #9fb0c0;
+      max-width: 780px;
+      margin: -12px 0 24px;
+    }
+
+    h3.group-title {
+      color: #e6edf3;
+      margin: 30px 0 14px;
+      font-size: 1.15rem;
+    }
+
     @media (max-width: 700px) {
-      nav .links { display: none; }
+      nav .inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 12px 18px;
+      }
+
+      nav .links {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+        padding-bottom: 4px;
+      }
+
+      nav a { margin-left: 0; }
 
       .hero {
         min-height: auto;
-        padding-top: 70px;
+        padding-top: 40px;
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .data-pulse { display: none; }
+      .labs-cta, .card { animation: none; }
     }
   </style>
 </head>
@@ -373,12 +439,11 @@
     <div class="inner">
       <div class="brand">Sawyer Mote</div>
       <div class="links">
-        <a href="#skills">Skills</a>
         <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#certs">Certifications</a>
-        <a href="#projects">Projects</a>
+        <a href="#work">Detections &amp; Labs</a>
         <a href="#reviews">Reviews</a>
-        <a href="#labs">Labs</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -388,40 +453,18 @@
 
     <section class="hero">
       <div>
-        <div class="badge">IT Help Desk → Cybersecurity</div>
+        <div class="badge">Security Operations · Incident Response · Detection Engineering</div>
         <h1>Sawyer Mote</h1>
-        <div class="subtitle">IT Support Specialist | Aspiring Cybersecurity Analyst</div>
+        <div class="subtitle">IT Support &amp; Security Operations at Justice IT Consulting &amp; Cybersecurity</div>
         <p>
-          I am an IT professional currently working in help desk support and building toward a cybersecurity career focused on security operations, threat detection, incident response, and defensive security. I use hands-on labs to strengthen my skills in Windows administration, Active Directory, SIEM monitoring, Microsoft security tools, and enterprise infrastructure.
+          I lead response on most security-related tickets for our clients: triaging Huntress MDR, Kaseya MDR, and SaaS Alerts detections, investigating suspicious sign-ins and endpoint activity, and writing KQL detections after every incident. I'm focused on cloud and endpoint security, with a growing interest in digital forensics.
         </p>
 
         <div class="buttons">
           <a class="button primary" href="https://publish.obsidian.md/sawyermote/Publish/1.0+About+Me/Resume" target="_blank" rel="noopener noreferrer">View Resume</a>
-          <a class="button secondary" href="#projects" onclick="highlightLabs()">View Projects</a>
+          <a class="button secondary" href="#work">See My Detections &amp; Labs</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/sawyer-mote" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <h2>Technical Skills</h2>
-      <div class="skills">
-        <span class="skill">Windows Administration</span>
-        <span class="skill">Microsoft 365</span>
-        <span class="skill">Entra ID</span>
-        <span class="skill">Active Directory</span>
-        <span class="skill">Incident Response</span>
-        <span class="skill">SIEM Monitoring</span>
-        <span class="skill">Endpoint Support</span>
-        <span class="skill">Networking</span>
-        <span class="skill">EDR</span>
-        <span class="skill">Security Fundamentals</span>
-        <span class="skill">Huntress MDR</span>
-        <span class="skill">SaaS Alerts</span>
-        <span class="skill">Microsoft Security Expert</span>
-        <span class="skill">KQL</span>
-        <span class="skill">AI security</span>
-        <span class="skill">Detection Engineering</span>
-        <span class="skill">Incident Response Lead</span>
       </div>
     </section>
 
@@ -429,12 +472,39 @@
       <h2>About Me</h2>
       <div class="card">
         <p>
-          I currently work at a top 50 MSSP as a help desk technician, where I troubleshoot user issues, support Microsoft 365 environments, assist with endpoint problems, and work with common business technology systems. I have taken a role to oversee and respond to most Kaseya SaaS, Kaseya MDR, Huntress MDR alerts, And other security related events. Following an incident, it is my responsibility to create and test detections, present a lessons learned document, and follow up with clients on training. My goal is to specialize in cloud and endpoint security.
+          I started my career in public service as a firefighter, which taught me to stay calm under pressure and to put protecting people first. I moved into IT support and now work at Justice IT Consulting &amp; Cybersecurity, a top 50 MSSP, where my role has grown from help desk into security operations.
         </p>
         <br>
         <p>
-          I am building a documented home lab to practice real-world security concepts including Active Directory administration, Windows event logging, Wazuh SIEM monitoring, vulnerability awareness, and detection workflows.
+          Day to day, I oversee and respond to most Kaseya SaaS Alerts, Kaseya MDR, and Huntress MDR alerts along with other security events. After an incident, I build and test detections for it, write and present a lessons-learned report, and follow up with the client on training. I also support Microsoft 365 and Entra ID environments, on-prem and hybrid identity, and endpoint issues.
         </p>
+        <br>
+        <p>
+          Outside of work I run an Active Directory home lab where I play both attacker and defender, and I publish my detections, investigations, and incident breakdowns so others can learn from them.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <span class="skill">Incident Response</span>
+        <span class="skill">Detection Engineering</span>
+        <span class="skill">KQL</span>
+        <span class="skill">SIEM Monitoring</span>
+        <span class="skill">Log Analysis</span>
+        <span class="skill">Digital Forensics</span>
+        <span class="skill">EDR</span>
+        <span class="skill">Huntress MDR</span>
+        <span class="skill">Kaseya MDR &amp; SaaS Alerts</span>
+        <span class="skill">Microsoft Defender XDR</span>
+        <span class="skill">Microsoft 365</span>
+        <span class="skill">Entra ID</span>
+        <span class="skill">Active Directory</span>
+        <span class="skill">PowerShell</span>
+        <span class="skill">Windows Administration</span>
+        <span class="skill">Networking</span>
+        <span class="skill">AI Security</span>
       </div>
     </section>
 
@@ -442,56 +512,115 @@
       <h2>Certifications</h2>
       <div class="grid">
         <div class="card">
-          <h3>CompTIA</h3>
-          <ul>
-            <li>A+</li>
-            <li>Network+</li>
-            <li>Security+</li>
-          </ul>
-        </div>
-
-        <div class="card">
           <h3>Microsoft</h3>
           <ul>
-            <li>SC-900</li>
-            <li>SC-300</li>
-            <li>SC-200</li>
+            <li>SC-200: Security Operations Analyst <span class="cert-date">· 06/2026</span></li>
+            <li>SC-300: Identity and Access Administrator <span class="cert-date">· 06/2026</span></li>
+            <li>SC-900: Security, Compliance, and Identity Fundamentals <span class="cert-date">· 05/2026</span></li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Currently Studying</h3>
+          <h3>CompTIA</h3>
           <ul>
-            <li>GCFR</li>
-            <li>GCFE</li>
-            <li>GCFA</li>
+            <li>Security+ <span class="cert-date">· 06/2025</span></li>
+            <li>Network+ <span class="cert-date">· 04/2026</span></li>
+            <li>A+ <span class="cert-date">· 03/2026</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Training &amp; In Progress</h3>
+          <ul>
+            <li>SANS FOR508: Advanced Incident Response, Threat Hunting, and Digital Forensics <span class="cert-date">· 08/2026</span></li>
+            <li>Microsoft MS-102: Microsoft 365 Administrator Expert <span class="cert-date">· in progress</span></li>
+            <li>GIAC GCFA, GCFE, GCFR <span class="cert-date">· studying</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
+    <section id="work">
+      <h2>Detections &amp; Labs</h2>
+      <p class="section-intro">
+        Full writeups, queries, screenshots, and MITRE ATT&amp;CK mappings are published on my Obsidian site. Each card links to the full page.
+      </p>
+
+      <h3 class="group-title">Detections I've written</h3>
       <div class="grid">
         <div class="card">
-          <h3>Wazuh SIEM Home Lab</h3>
-          <p>
-            Built a security monitoring lab using Wazuh, Windows endpoints, Active Directory, and Proxmox to collect logs, review alerts, and practice detection workflows.
-          </p>
+          <span class="card-tag">KQL · Entra ID · Exchange</span>
+          <h3>EvilTokens Compromise</h3>
+          <p>Catches device code phishing followed by persistence, such as a new device registration or inbox rule, tied to the EvilTokens campaign.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/My+Detections/EvilTokens+Compromise" target="_blank" rel="noopener noreferrer">Read the detection →</a>
         </div>
-
         <div class="card">
-          <h3>Active Directory Lab</h3>
-          <p>
-            Created a Windows domain environment to practice identity management, group policy concepts, Windows event logs, and domain-based administration.
-          </p>
+          <span class="card-tag">KQL · SharePoint Online</span>
+          <h3>Scripted Exfil of SharePoint</h3>
+          <p>Flags SharePoint access from scripting user agents like python-requests and PowerShell, a sign of automated data theft after an account takeover.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/My+Detections/Scripted+Exfil+of+SharePoint" target="_blank" rel="noopener noreferrer">Read the detection →</a>
         </div>
-
         <div class="card">
-          <h3>Microsoft 365 Administration</h3>
-          <p>
-            Hands-on experience supporting Microsoft 365, Entra ID, endpoint management, email troubleshooting, and user account administration.
-          </p>
+          <span class="card-tag">KQL · Entra ID</span>
+          <h3>TeamFiltration Password Spray</h3>
+          <p>Detects TeamFiltration sprays that impersonate the Teams client and rotate IPs, by grouping failed sign-ins per account instead of per IP.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/My+Detections/TeamFiltration+Attack" target="_blank" rel="noopener noreferrer">Read the detection →</a>
+        </div>
+        <div class="card">
+          <span class="card-tag">KQL · Endpoint</span>
+          <h3>ScreenConnect VBScript Worm</h3>
+          <p>Catches a compromised ScreenConnect client spawning WScript to run a VBS payload from a temp or ScreenConnect folder.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/My+Detections/ScreenConnect+VBscript+Worm" target="_blank" rel="noopener noreferrer">Read the detection →</a>
+        </div>
+        <div class="card">
+          <span class="card-tag">KQL · Identity</span>
+          <h3>Device Code Flow Sign-ins</h3>
+          <p>Surfaces successful and failed device code authentications, the method most often abused in device code phishing.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/My+Detections/Device+Code+Flow" target="_blank" rel="noopener noreferrer">Read the detection →</a>
+        </div>
+      </div>
+
+      <h3 class="group-title">Investigations</h3>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag">Microsoft 365</span>
+          <h3>Token Theft Investigation</h3>
+          <p>Worked a risky-user alert through interactive and non-interactive sign-in logs, audit logs, and browser history to show how the attacker got in.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/7.0+Other+Labs/Token+Theft+Investigation" target="_blank" rel="noopener noreferrer">Read the investigation →</a>
+        </div>
+        <div class="card">
+          <span class="card-tag">Azure</span>
+          <h3>Azure Privilege Escalation</h3>
+          <p>Simulated an RBAC privilege escalation, collected evidence from AzureActivity logs, then revoked access and removed the malicious identity.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/7.0+Other+Labs/Azure+Log+Investigation" target="_blank" rel="noopener noreferrer">Read the investigation →</a>
+        </div>
+        <div class="card">
+          <span class="card-tag">Endpoint</span>
+          <h3>PowerShell Execution Investigation</h3>
+          <p>Traced a suspicious PowerShell alert from a phishing click to execution, using browser history, Defender, PowerShell, Security, and network logs.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/7.0+Other+Labs/Powershell+Execution+Investigation" target="_blank" rel="noopener noreferrer">Read the investigation →</a>
+        </div>
+      </div>
+
+      <h3 class="group-title">Home lab &amp; incident breakdowns</h3>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag">Active Directory · Proxmox</span>
+          <h3>Home Domain Lab</h3>
+          <p>An Active Directory domain I attack and defend, following Microsoft's attack life cycle phase by phase, with labs on compromised VPN credentials and a simulated C2 foothold.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/6.0+Home+Domain+Lab/Attack+Life+Cycle" target="_blank" rel="noopener noreferrer">Explore the lab →</a>
+        </div>
+        <div class="card">
+          <span class="card-tag">Incident analysis</span>
+          <h3>SharePoint On-Prem Zero-Day</h3>
+          <p>A breakdown of CVE-2025-53770: how the authentication bypass worked, how attackers kept access through MachineKeys, and how to detect it.</p>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/4.0+Compromises/Microsoft+SharePoint+On-Prem+Zero-Day+%26+Supply+Side+Attack" target="_blank" rel="noopener noreferrer">Read the breakdown →</a>
+        </div>
+        <div class="card">
+          <span class="card-tag">Research notes</span>
+          <h3>Everything else</h3>
+          <p>Malware family profiles, how Windows authentication (Kerberos, NTLM, LSASS) works and gets attacked, and more incident breakdowns.</p>
+          <a class="card-link labs-cta" href="https://publish.obsidian.md/sawyermote/Publish/1.0+About+Me/A+Little+About+Me" target="_blank" rel="noopener noreferrer">Browse all my notes →</a>
         </div>
       </div>
     </section>
@@ -547,7 +676,7 @@
         <figure class="card">
           <div class="review-rating" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote class="review-quote">
-            Sawyer is amazing !!!A5 out of 5 stars – reliable, efficient, knowledgeable, thorough, friendly. I hired Justice IT Consulting IT and Cybersecurity Services DFW for IT support and they were fantastic. The technician arrived on time, explained everything clearly, and resolved the issue quickly. Their team was professional and really took the time to make sure my network was secure and running smoothly. I felt confident in their expertise and appreciated the friendly service. Highly recommend for any business looking for reliable tech support.
+            Sawyer is amazing!!! 5 out of 5 stars – reliable, efficient, knowledgeable, thorough, friendly. I hired Justice IT Consulting IT and Cybersecurity Services DFW for IT support and they were fantastic. The technician arrived on time, explained everything clearly, and resolved the issue quickly. Their team was professional and really took the time to make sure my network was secure and running smoothly. I felt confident in their expertise and appreciated the friendly service. Highly recommend for any business looking for reliable tech support.
           </blockquote>
           <figcaption>
             <div class="review-author">Greg Chavez</div>
@@ -558,7 +687,7 @@
         <figure class="card">
           <div class="review-rating" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote class="review-quote">
-            I was helped quick and efficiently by Sawyer. He got our office taken care of so we could get back to work! Thank you, Sawyer! Justice IT Consulting IT and Cybersecurity Services DFW provided excellent IT support. From the first phone call to the final check, everything was efficient and reliable. The technician was knowledgeable and explained everything in a friendly way, and they were thorough in checking the network. I felt confident in their business IT services and would definitely recommend hem for any tech support needs.
+            I was helped quick and efficiently by Sawyer. He got our office taken care of so we could get back to work! Thank you, Sawyer! Justice IT Consulting IT and Cybersecurity Services DFW provided excellent IT support. From the first phone call to the final check, everything was efficient and reliable. The technician was knowledgeable and explained everything in a friendly way, and they were thorough in checking the network. I felt confident in their business IT services and would definitely recommend them for any tech support needs.
           </blockquote>
           <figcaption>
             <div class="review-author">Meghan Rodriguez</div>
@@ -568,29 +697,12 @@
       </div>
     </section>
 
-    <section id="labs">
-      <h2>Lab Documentation</h2>
-      <div class="card">
-        <p>
-          My technical lab notes and writeups are published separately through Obsidian Publish. These notes document my cybersecurity learning, home lab buildout, malware analysis, Active Directory work, and security monitoring practice.
-        </p>
-        <br>
-        <a
-          id="labsButton"
-          class="button primary labs-cta"
-          href="https://publish.obsidian.md/sawyermote/Publish/1.0+About+Me/A+Little+About+Me"
-          target="_blank">
-          View my research and labs
-        </a>
-      </div>
-    </section>
-
     <section id="contact">
       <h2>Contact</h2>
       <div class="card">
-        <p>Email: <a href="mailto:Sawyermote33@gmail.com">Sawyermote33@gmail.com</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/sawyer-mote" target="_blank">linkedin.com/in/sawyer-mote</a></p>
-        <p>Phone: 945-213-6568</p>
+        <p>Email: <a href="mailto:sawyermote33@gmail.com">sawyermote33@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/sawyer-mote" target="_blank" rel="noopener noreferrer">linkedin.com/in/sawyer-mote</a></p>
+        <p>Phone: <a href="tel:+19452136568">945-213-6568</a></p>
       </div>
     </section>
 
@@ -599,31 +711,6 @@
   <footer>
     © 2026 Sawyer Mote · sawyermote.com
   </footer>
-
-  <script>
-    function highlightLabs() {
-      const btn = document.getElementById("labsButton");
-
-      if (!btn) return;
-
-      btn.animate([
-        {
-          transform: "scale(1)",
-          boxShadow: "0 0 20px rgba(57,255,182,.3)"
-        },
-        {
-          transform: "scale(1.12)",
-          boxShadow: "0 0 50px rgba(57,255,182,.9)"
-        },
-        {
-          transform: "scale(1)"
-        }
-      ], {
-        duration: 1500,
-        iterations: 3
-      });
-    }
-  </script>
 
 </body>
 </html>
