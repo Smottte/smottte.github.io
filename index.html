@@ -15,425 +15,268 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050816'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%2339ffb6'%3ESM%3C/text%3E%3C/svg%3E" />
 
   <style>
-    html { scroll-behavior: smooth; }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #0b0f17;
+      --surface: #111722;
+      --surface-hover: #151c29;
+      --border: #1f2735;
+      --border-strong: #2b3546;
+      --text: #e7ecf3;
+      --text-muted: #9aa6b6;
+      --text-faint: #6b778a;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.1);
+      --radius: 12px;
     }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Inter, Arial, sans-serif;
-      background: #050816;
-      color: #e6edf3;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
       background:
-        repeating-linear-gradient(
-          90deg,
-          transparent,
-          transparent 120px,
-          rgba(0,162,255,.035) 121px,
-          rgba(0,162,255,.035) 122px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 120px,
-          rgba(57,255,182,.025) 121px,
-          rgba(57,255,182,.025) 122px
-        ),
-        radial-gradient(circle at 20% 20%, rgba(0, 255, 170, 0.13), transparent 25%),
-        radial-gradient(circle at 80% 10%, rgba(0, 132, 255, 0.17), transparent 30%),
-        radial-gradient(circle at 50% 90%, rgba(57, 255, 182, 0.08), transparent 30%),
-        linear-gradient(135deg, #050816, #07111f 50%, #030712);
-      z-index: -3;
+        radial-gradient(1100px 500px at 15% -10%, rgba(45, 212, 191, 0.08), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .data-pulse {
-      position: fixed;
-      width: 180px;
-      height: 6px;
-      pointer-events: none;
-      z-index: -2;
-      opacity: 0;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    .data-pulse::before {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 50%;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #00a2ff;
-      box-shadow: 0 0 10px #00a2ff, 0 0 24px #00a2ff;
-      transform: translateY(-50%);
-    }
-
-    .data-pulse::after {
-      content: "";
-      position: absolute;
-      right: 6px;
-      top: 50%;
-      width: 170px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, rgba(0,162,255,.2), rgba(0,162,255,.85));
-      box-shadow: 0 0 12px rgba(0,162,255,.65);
-      transform: translateY(-50%);
-    }
-
-    .pulse-a { top: 24%; animation: pulseA 4s infinite; }
-    .pulse-b { top: 58%; animation: pulseB 6s infinite; }
-    .pulse-c { top: 76%; animation: pulseC 8s infinite; }
-
-    .reverse-pulse::before {
-      left: 0;
-      right: auto;
-    }
-
-    .reverse-pulse::after {
-      left: 6px;
-      right: auto;
-      background: linear-gradient(
-        270deg,
-        transparent,
-        rgba(0,162,255,.2),
-        rgba(0,162,255,.85)
-      );
-    }
-
-    .pulse-d { top: 36%; animation: pulseD 7s infinite; }
-    .pulse-e { top: 68%; animation: pulseE 9s infinite; }
-
-    @keyframes pulseA {
-      0%, 65%, 100% { opacity: 0; left: -220px; }
-      68% { opacity: .9; }
-      95% { opacity: .55; }
-      100% { left: 110vw; opacity: 0; }
-    }
-
-    @keyframes pulseB {
-      0%, 75%, 100% { opacity: 0; left: -220px; }
-      78% { opacity: .7; }
-      96% { opacity: .4; }
-      100% { left: 110vw; opacity: 0; }
-    }
-
-    @keyframes pulseC {
-      0%, 82%, 100% { opacity: 0; left: -220px; }
-      85% { opacity: .65; }
-      97% { opacity: .35; }
-      100% { left: 110vw; opacity: 0; }
-    }
-
-    @keyframes pulseD {
-      0%, 74%, 100% { opacity: 0; left: 110vw; }
-      77% { opacity: .75; }
-      96% { opacity: .4; }
-      100% { left: -220px; opacity: 0; }
-    }
-
-    @keyframes pulseE {
-      0%, 82%, 100% { opacity: 0; left: 110vw; }
-      85% { opacity: .65; }
-      97% { opacity: .35; }
-      100% { left: -220px; opacity: 0; }
-    }
-
+    /* Nav */
     nav {
       position: sticky;
       top: 0;
-      backdrop-filter: blur(14px);
-      background: rgba(5, 8, 22, 0.75);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       z-index: 10;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
     nav .inner {
-      max-width: 1100px;
+      max-width: 1040px;
       margin: auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    nav a {
-      color: #c9d1d9;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 0.95rem;
-    }
+    .brand { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
 
-    nav a:hover { color: #39ffb6; }
+    nav .links { display: flex; gap: 22px; }
+    nav .links a { color: var(--text-muted); font-size: 0.92rem; }
+    nav .links a:hover { color: var(--text); text-decoration: none; }
 
-    .brand {
-      font-weight: 700;
-      color: #39ffb6;
-      text-shadow: 0 0 15px rgba(57,255,182,.4);
-    }
+    /* Layout */
+    .container { max-width: 1040px; margin: auto; padding: 0 24px; }
 
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 50px 24px;
-    }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
 
-    .hero {
-      min-height: 45vh;
-      display: flex;
-      align-items: center;
-      padding-top: 45px;
-      padding-bottom: 20px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid rgba(57, 255, 182, 0.35);
-      border-radius: 999px;
-      color: #39ffb6;
-      background: rgba(57, 255, 182, 0.08);
-      margin-bottom: 24px;
-      font-size: 0.9rem;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 7vw, 5rem);
-      line-height: 1;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: 2rem;
-      margin-bottom: 24px;
-      color: #ffffff;
-    }
-
-    h3 {
-      color: #39ffb6;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      font-size: 1.35rem;
-      color: #b7c3d0;
-      max-width: 760px;
-      margin-bottom: 24px;
-    }
-
-    .hero p {
-      max-width: 780px;
-      color: #9fb0c0;
-      font-size: 1.05rem;
-      margin-bottom: 32px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .button {
-      padding: 13px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .button:hover { transform: translateY(-3px); }
-
-    .primary {
-      background: #39ffb6;
-      color: #03120d;
-      box-shadow: 0 0 22px rgba(57, 255, 182, 0.22);
-    }
-
-    .labs-cta {
-      animation: labsPulse 3s ease-in-out infinite;
-    }
-
-    @keyframes labsPulse {
-      0%, 100% {
-        box-shadow: 0 0 15px rgba(57,255,182,.25);
-      }
-
-      50% {
-        box-shadow:
-          0 0 20px rgba(57,255,182,.45),
-          0 0 40px rgba(57,255,182,.25);
-      }
-    }
-
-    .secondary {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #e6edf3;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    section { padding: 45px 0; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-      animation: fadeIn 0.8s ease forwards;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(57, 255, 182, 0.45);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(25px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card p, li { color: #b7c3d0; }
-
-    ul { padding-left: 20px; }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .skill {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(0, 132, 255, 0.12);
-      border: 1px solid rgba(0, 132, 255, 0.25);
-      color: #dbeafe;
-      font-size: 0.9rem;
-    }
-
-    a { color: #39ffb6; }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #7d8b99;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .review-rating {
-      color: #fbbc04;
-      letter-spacing: 2px;
-      margin-bottom: 14px;
-    }
-
-    .review-quote {
-      color: #b7c3d0;
-      margin-bottom: 18px;
-    }
-
-    .review-author {
-      color: #e6edf3;
-      font-weight: 700;
-    }
-
-    .review-source {
-      color: #9fb0c0;
-      font-size: 0.85rem;
-    }
-
-    .card-link {
-      display: inline-block;
-      margin-top: 14px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .card-link:hover { text-decoration: underline; }
-
-    .card-tag {
-      display: inline-block;
+    .eyebrow {
+      display: block;
       font-size: 0.75rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #7dd3fc;
+      letter-spacing: 0.12em;
+      color: var(--accent);
       margin-bottom: 8px;
     }
 
-    .cert-date {
-      color: #7d8b99;
-      font-size: 0.85rem;
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
     }
 
-    .section-intro {
-      color: #9fb0c0;
-      max-width: 780px;
-      margin: -12px 0 24px;
+    h2 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    h3 { font-size: 1.05rem; color: var(--text); margin-bottom: 8px; letter-spacing: -0.01em; }
+
+    p { color: var(--text-muted); }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; border-top: none; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .subtitle { font-size: 1.25rem; color: var(--text); margin-bottom: 18px; }
+
+    .hero p { max-width: 680px; font-size: 1.05rem; margin-bottom: 32px; }
+
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .button {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .button:hover { text-decoration: none; }
+
+    .primary { background: var(--accent); color: #04211d; }
+    .primary:hover { background: #5eead4; }
+
+    .secondary { border: 1px solid var(--border-strong); color: var(--text); }
+    .secondary:hover { border-color: var(--text-faint); background: var(--surface); }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .grid .card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+
+    .card p { font-size: 0.95rem; }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+      margin-bottom: 10px;
+    }
+
+    .card-link {
+      margin-top: auto;
+      padding-top: 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
     }
 
     h3.group-title {
-      color: #e6edf3;
-      margin: 30px 0 14px;
-      font-size: 1.15rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 40px 0 14px;
     }
 
+    h3.group-title:first-of-type { margin-top: 0; }
+
+    .section-intro { max-width: 680px; margin: -14px 0 36px; }
+
+    /* About */
+    .about-text { max-width: 760px; }
+    .about-text p + p { margin-top: 16px; }
+
+    /* Skills */
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    /* Certifications */
+    .cert-list { list-style: none; }
+
+    .cert-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    .cert-list li:first-child { border-top: none; padding-top: 0; }
+
+    .cert-date { color: var(--text-faint); font-size: 0.85rem; white-space: nowrap; }
+
+    /* Reviews */
+    .reviews { columns: 3 300px; column-gap: 16px; }
+
+    .reviews .card {
+      display: block;
+      break-inside: avoid;
+      margin: 0 0 16px;
+    }
+
+    .review-rating { color: #f5b301; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px; }
+    .review-quote { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .review-author { color: var(--text); font-weight: 600; font-size: 0.92rem; }
+    .review-source { color: var(--text-faint); font-size: 0.8rem; }
+
+    /* Contact */
+    .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .contact-list .label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); margin-bottom: 4px; }
+    .contact-list a, .contact-list span.value { color: var(--text); font-weight: 500; word-break: break-word; }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--text-faint);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    a:focus-visible, .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
     @media (max-width: 700px) {
-      nav .inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        padding: 12px 18px;
-      }
-
-      nav .links {
-        display: flex;
-        gap: 14px;
-        overflow-x: auto;
-        white-space: nowrap;
-        width: 100%;
-        padding-bottom: 4px;
-      }
-
-      nav a { margin-left: 0; }
-
-      .hero {
-        min-height: auto;
-        padding-top: 40px;
-      }
+      nav .inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; }
+      nav .links { gap: 18px; overflow-x: auto; white-space: nowrap; width: 100%; padding-bottom: 2px; }
+      .hero { padding: 56px 0 48px; }
+      section { padding: 48px 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .data-pulse { display: none; }
-      .labs-cta, .card { animation: none; }
     }
   </style>
 </head>
 
 <body>
-  <div class="data-pulse pulse-a"></div>
-  <div class="data-pulse pulse-b"></div>
-  <div class="data-pulse pulse-c"></div>
-  <div class="data-pulse reverse-pulse pulse-d"></div>
-  <div class="data-pulse reverse-pulse pulse-e"></div>
 
   <nav>
     <div class="inner">
@@ -469,16 +312,15 @@
     </section>
 
     <section id="about">
-      <h2>About Me</h2>
-      <div class="card">
+      <span class="eyebrow">About</span>
+      <h2>From the fire service to security operations</h2>
+      <div class="about-text">
         <p>
           I started my career in public service as a firefighter, which taught me to stay calm under pressure and to put protecting people first. I moved into IT support and now work at Justice IT Consulting &amp; Cybersecurity, a top 50 MSSP, where my role has grown from help desk into security operations.
         </p>
-        <br>
         <p>
           Day to day, I oversee and respond to most Kaseya SaaS Alerts, Kaseya MDR, and Huntress MDR alerts along with other security events. After an incident, I build and test detections for it, write and present a lessons-learned report, and follow up with the client on training. I also support Microsoft 365 and Entra ID environments, on-prem and hybrid identity, and endpoint issues.
         </p>
-        <br>
         <p>
           Outside of work I run an Active Directory home lab where I play both attacker and defender, and I publish my detections, investigations, and incident breakdowns so others can learn from them.
         </p>
@@ -486,6 +328,7 @@
     </section>
 
     <section id="skills">
+      <span class="eyebrow">Skills</span>
       <h2>Technical Skills</h2>
       <div class="skills">
         <span class="skill">Incident Response</span>
@@ -509,38 +352,40 @@
     </section>
 
     <section id="certs">
+      <span class="eyebrow">Credentials</span>
       <h2>Certifications</h2>
       <div class="grid">
         <div class="card">
           <h3>Microsoft</h3>
-          <ul>
-            <li>Microsoft 365 Administrator Expert (MS-102) <span class="cert-date">· 2026</span></li>
-            <li>SC-200: Security Operations Analyst <span class="cert-date">· 2026</span></li>
-            <li>SC-300: Identity and Access Administrator <span class="cert-date">· 2026</span></li>
-            <li>SC-900: Security, Compliance, and Identity Fundamentals <span class="cert-date">· 2026</span></li>
+          <ul class="cert-list">
+            <li>Microsoft 365 Administrator Expert (MS-102) <span class="cert-date">2026</span></li>
+            <li>SC-200: Security Operations Analyst <span class="cert-date">2026</span></li>
+            <li>SC-300: Identity and Access Administrator <span class="cert-date">2026</span></li>
+            <li>SC-900: Security, Compliance, and Identity Fundamentals <span class="cert-date">2026</span></li>
           </ul>
         </div>
 
         <div class="card">
           <h3>CompTIA</h3>
-          <ul>
+          <ul class="cert-list">
             <li>Security+</li>
-            <li>Network+ <span class="cert-date">· 2026</span></li>
-            <li>A+ <span class="cert-date">· 2026</span></li>
+            <li>Network+ <span class="cert-date">2026</span></li>
+            <li>A+ <span class="cert-date">2026</span></li>
           </ul>
         </div>
 
         <div class="card">
           <h3>Training &amp; Next Up</h3>
-          <ul>
-            <li>SANS FOR508: Advanced Incident Response, Threat Hunting, and Digital Forensics <span class="cert-date">· course completed</span></li>
-            <li>GIAC GCFR <span class="cert-date">· exam coming soon</span></li>
+          <ul class="cert-list">
+            <li>SANS FOR508 (Advanced IR &amp; Forensics) <span class="cert-date">course completed</span></li>
+            <li>GIAC GCFR <span class="cert-date">exam coming soon</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <section id="work">
+      <span class="eyebrow">Portfolio</span>
       <h2>Detections &amp; Labs</h2>
       <p class="section-intro">
         Full writeups, queries, screenshots, and MITRE ATT&amp;CK mappings are published on my Obsidian site. Each card links to the full page.
@@ -620,15 +465,16 @@
           <span class="card-tag">Research notes</span>
           <h3>Everything else</h3>
           <p>Malware family profiles, how Windows authentication (Kerberos, NTLM, LSASS) works and gets attacked, and more incident breakdowns.</p>
-          <a class="card-link labs-cta" href="https://publish.obsidian.md/sawyermote/Publish/1.0+About+Me/A+Little+About+Me" target="_blank" rel="noopener noreferrer">Browse all my notes →</a>
+          <a class="card-link" href="https://publish.obsidian.md/sawyermote/Publish/1.0+About+Me/A+Little+About+Me" target="_blank" rel="noopener noreferrer">Browse all my notes →</a>
         </div>
       </div>
     </section>
 
     <section id="reviews">
+      <span class="eyebrow">Reviews</span>
       <h2>Client Feedback</h2>
 
-      <div class="grid">
+      <div class="reviews">
         <figure class="card">
           <div class="review-rating" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote class="review-quote">
@@ -698,11 +544,12 @@
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
-      <div class="card">
-        <p>Email: <a href="mailto:sawyermote33@gmail.com">sawyermote33@gmail.com</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/sawyer-mote" target="_blank" rel="noopener noreferrer">linkedin.com/in/sawyer-mote</a></p>
-        <p>Phone: <a href="tel:+19452136568">945-213-6568</a></p>
+      <span class="eyebrow">Contact</span>
+      <h2>Get in touch</h2>
+      <div class="contact-list">
+        <div class="card"><span class="label">Email</span><a href="mailto:sawyermote33@gmail.com">sawyermote33@gmail.com</a></div>
+        <div class="card"><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/sawyer-mote" target="_blank" rel="noopener noreferrer">linkedin.com/in/sawyer-mote</a></div>
+        <div class="card"><span class="label">Phone</span><a href="tel:+19452136568">945-213-6568</a></div>
       </div>
     </section>
 
